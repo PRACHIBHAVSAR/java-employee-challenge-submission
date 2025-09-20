@@ -55,3 +55,28 @@ deleteEmployeeById(...)
 
 ### Testing
 Please include proper integration and/or unit tests.
+
+## Integration Tests vs E2E Tests
+
+### Integration Tests
+- These tests run against mocked dependencies and are included in the normal build process.
+- Can be executed with the standard build command:
+```bash
+./gradlew clean build
+````
+
+### E2E Tests (in `integrationE2E` folder)
+
+- These tests are **commented out by default** because they make actual calls to the client and external services.
+- They were primarily used for **verification and validation** during development to ensure that the service integration with third-party dependencies works as expected.
+
+### Why these tests should be part of CI/CD (Canary Checks)
+
+- Running these tests in CI/CD acts as a **canary** for third-party dependencies, helping us detect if any external service is failing, slow, or returning unexpected behavior.
+- They provide **early warning** if a dependency changes its behavior, which can prevent downstream issues in production.
+- Using these as canaries ensures that our service remains **resilient and reliable**, and allows the team to **take corrective action quickly** (e.g., opening a ticket) if any external dependency shows anomalies.
+- These tests give confidence that the **integration contracts** with external systems are still valid before deploying code changes to production.
+
+### Prerequisite
+
+- The **mock server must be running** to execute these tests.
