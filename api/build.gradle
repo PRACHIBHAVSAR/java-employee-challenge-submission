@@ -1,11 +1,27 @@
 plugins {
     id 'project-conventions'
 }
+// Define the Spring Cloud version at the script level
+def springCloudVersion = '2023.0.0'
 
 dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+    // Add Spring Cloud BOM for dependency management
+    implementation platform("org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}")
+    // Add validation dependency for @NotBlank, @Min, @Max, etc.
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.retry:spring-retry'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+
 }
+
 
 springBoot {
     mainClass = 'com.reliaquest.api.ApiApplication'
+}
+
+test {
+    useJUnitPlatform()
 }
